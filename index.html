@@ -149,7 +149,7 @@ function banners(){
   return h;
 }
 function setupHtml(){
-  return `<h1>Welcome</h1><p class="help">Your diary lives on your phone and nowhere else. No ads. No tracking. Your health information is never sold or shared.</p>
+  return `<h1>Welcome</h1><p class="help">Your diary is yours alone. It stays on your phone, with no ads and no tracking, and your health information is never sold or shared.</p>
   <h2>What bothers you?</h2><p class="help">Tap everything that applies. You can change this any time.</p>
   <div class="chips">${SYMS.map(([id,n])=>`<button class="btn" data-pick="${id}" aria-pressed="${pick.includes(id)}">${pick.includes(id)?'✓ ':''}${esc(n)}</button>`).join('')}</div>
   <div style="margin-top:1.4rem;display:grid;gap:10px"><button class="btn lead" data-a="start" ${pick.length?'':'disabled'}>Start my diary</button>
@@ -251,7 +251,7 @@ function prefsHtml(){
   <p class="help">Reminders arrive in the phone app version. Each one has a Good day button, so on good days you never need to open the app.</p>
   <h2>Save to Apple Health</h2><button class="btn" data-a="health" aria-pressed="${S.health}">${S.health?'On':'Off'}</button>
   <p class="help">In the iPhone app, this saves your entries to your own Health app, where Lunaro can use them to shape your training plan. It stays off until you turn it on.</p>
-  <h2>Your privacy</h2><p>Your diary lives on your phone and nowhere else. No ads. No tracking. Your health information is never sold or shared.</p>
+  <h2>Your privacy</h2><p>Your diary is yours alone. It stays on your phone, with no ads and no tracking, and your health information is never sold or shared.</p>
   <h2>From the makers of Lunaro</h2><p class="help">Ready to get moving? Lunaro builds training plans for women in every phase of life, and can use what you log here when Save to Apple Health is on.</p>
   ${!S.sample&&!Object.keys(S.entries).length?'<h2>Just looking?</h2><button class="btn quiet" data-a="sample">Fill the diary with sample data</button>':''}
   <h2>Delete all my information</h2>${confirmWipe?`<p><b>This removes every entry and cannot be undone.</b></p><div class="two"><button class="btn on2" data-a="wipe">Yes, delete everything</button><button class="btn quiet" data-a="nowipe">Keep it</button></div>`:'<button class="btn" data-a="askwipe">Delete all my information</button>'}
