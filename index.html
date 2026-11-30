@@ -33,7 +33,7 @@ p{margin:.4rem 0}
 .help{color:var(--soft);font-size:.9rem;margin-bottom:1rem}
 .mast{display:flex;flex-direction:column;align-items:center;gap:4px;padding:24px 16px 12px;text-align:center}
 .wm{display:flex;align-items:center;justify-content:center;gap:10px}
-.tag{margin:0;max-width:22em;font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:.95rem;line-height:1.35;color:var(--soft);text-wrap:balance;cursor:pointer;-webkit-user-select:none;user-select:none}
+.tag{margin:0;max-width:22em;font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:.95rem;line-height:1.35;color:var(--soft);text-wrap:balance}
 .mast span{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.75rem;line-height:1;letter-spacing:-.01em;color:var(--ink)}
 .mast svg{width:1.35rem;height:1.35rem;flex:none}
 .btn{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:16px;min-height:60px;padding:10px 16px;cursor:pointer;width:100%;text-align:center;box-shadow:var(--sh);transition:transform .08s ease,background .15s ease}
@@ -105,7 +105,7 @@ nav button[aria-current=page] svg{stroke:var(--lead)}
 </style>
 </head>
 <body>
-<header class="mast noprint" aria-label="Hello Julie"><div class="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--lead)" stroke-width="2"/><path d="M12 2a10 10 0 0 1 0 20z" fill="var(--sun)" stroke="var(--lead)" stroke-width="2"/></svg><span>Hello Julie</span></div><p class="tag" id="tag" title="Tap for another">She remembers, so your brain fog doesn’t have to.</p></header>
+<header class="mast noprint" aria-label="Hello Julie"><div class="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--lead)" stroke-width="2"/><path d="M12 2a10 10 0 0 1 0 20z" fill="var(--sun)" stroke="var(--lead)" stroke-width="2"/></svg><span>Hello Julie</span></div><p class="tag">Forgot what you forgot? Julie didn’t.</p></header>
 <main id="main" aria-live="off"></main>
 <nav aria-label="Main">
   <button data-view="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14l3 3 5-5"/></svg>Today</button>
@@ -338,12 +338,6 @@ main.addEventListener('input',ev=>{
 });
 document.querySelector('nav').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;view=b.dataset.view;if(view==='today')day=today();msg='';medForm=false;confirmWipe=false;render();window.scrollTo(0,0)});
 render();
-/* tagline: a different line each day; tap for the next */
-const TAGS=['She remembers, so your brain fog doesn\u2019t have to.','Hot flashes. Cold, hard facts.','Because \u201cum, a while?\u201d isn\u2019t an answer your doctor loves.','She keeps track. You keep your cool. (Mostly.)','Forgot what you forgot? Julie didn\u2019t.'];
-const tagEl=document.getElementById('tag');
-let tagI=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000)%TAGS.length;
-tagEl.textContent=TAGS[tagI];
-tagEl.addEventListener('click',()=>{tagI=(tagI+1)%TAGS.length;tagEl.textContent=TAGS[tagI]});
 }
 </script>
 </body>
