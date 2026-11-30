@@ -6,7 +6,7 @@
 <title>Matra</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, kind and plain, like a trusted paper diary that does the counting for you
    IDEA: the pocket health diary a doctor hands you, made effortless
@@ -22,11 +22,13 @@
 *{box-sizing:border-box;min-width:0}
 html{font-size:var(--fs)}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
-main{max-width:640px;margin:0 auto;padding:20px 16px 130px}
+main{max-width:640px;margin:0 auto;padding:10px 16px 130px}
 h1{font-size:1.7rem;line-height:1.1;margin:.2rem 0 .3rem}
 h2{font-size:1.1rem;margin:1.6rem 0 .6rem}
 p{margin:.4rem 0}
-.brand{font-weight:700;color:var(--lead);letter-spacing:.02em;margin:0 0 .2rem}
+.mast{display:flex;align-items:center;justify-content:center;gap:10px;padding:22px 16px 10px}
+.mast span{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.75rem;line-height:1;letter-spacing:-.01em;color:var(--ink)}
+.mast svg{width:1.35rem;height:1.35rem;flex:none}
 .soft{color:var(--soft)}.small{font-size:.85rem}
 .help{color:var(--soft);font-size:.9rem;margin-bottom:1rem}
 .btn{font:inherit;font-weight:700;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;min-height:60px;padding:10px 16px;cursor:pointer;width:100%;text-align:center}
@@ -90,6 +92,7 @@ nav button[aria-current=page] svg{stroke:var(--lead)}
 </style>
 </head>
 <body>
+<header class="mast noprint" aria-label="Matra"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--lead)" stroke-width="2"/><path d="M12 2a10 10 0 0 1 0 20z" fill="var(--sun)" stroke="var(--lead)" stroke-width="2"/></svg><span>Matra</span></header>
 <main id="main" aria-live="off"></main>
 <nav aria-label="Main">
   <button data-view="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14l3 3 5-5"/></svg>Today</button>
@@ -133,7 +136,7 @@ function banners(){
   return h;
 }
 function setupHtml(){
-  return `<p class="brand">Matra</p><h1>Welcome</h1><p class="help">Your entries stay on this phone. No ads, no tracking, and your health information is never sold or shared.</p>
+  return `<h1>Welcome</h1><p class="help">Your entries stay on this phone. No ads, no tracking, and your health information is never sold or shared.</p>
   <h2>What bothers you?</h2><p class="help">Tap everything that applies. You can change this any time.</p>
   <div class="chips">${SYMS.map(([id,n])=>`<button class="btn" data-pick="${id}" aria-pressed="${pick.includes(id)}">${pick.includes(id)?'✓ ':''}${esc(n)}</button>`).join('')}</div>
   <div style="margin-top:1.4rem;display:grid;gap:10px"><button class="btn lead" data-a="start" ${pick.length?'':'disabled'}>Start my diary</button>
@@ -154,7 +157,7 @@ function weekLine(){
 }
 function todayHtml(){
   const e=S.entries[day]||{},isT=day===today(),s=e.s||{};
-  return `${banners()}<p class="brand">Matra</p><h1>${isT?'Today':esc(fmt(day,{weekday:'long'}))}</h1>
+  return `${banners()}<h1>${isT?'Today':esc(fmt(day,{weekday:'long'}))}</h1>
   <p class="soft">${esc(fmt(day,{weekday:'long',month:'long',day:'numeric'}))}</p>
   ${isT?`<button class="btn quiet" data-a="yday">Fill in yesterday</button>`:`<button class="btn quiet" data-a="back">Back to today</button>`}
   <p class="week">${esc(weekLine())}</p>
@@ -275,7 +278,7 @@ function loadSample(){
   });
   [[25,'Woke up soaked twice. Exhausted all day.'],[55,'Knees stiff after gardening.'],[83,'Slept through the night for the first time in weeks.']].forEach(([i,t])=>{const d=days[i];if(entries[d])entries[d].note=t});
   S=Object.assign(blank(),{chosen:['hot','sweats','joints','tired','fog','urge','dry'],entries,meds:[{id:'m1',name:'Estradiol patch',kind:'start',date:medDay}],sample:true,size:S.size});
-  save();view='today';day=today();render();
+  save();view='today';day=today();render();window.scrollTo(0,0);
 }
 
 /* ---------- events ---------- */
