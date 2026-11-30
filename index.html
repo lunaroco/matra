@@ -3,68 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Matra</title>
+<title>Hello Julie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm, kind and plain, like a trusted paper diary that does the counting for you
-   IDEA: the pocket health diary a doctor hands you, made effortless
-   PICTURE: the Today page itself: big symptom rows with two clear buttons each
-   COLOUR and TYPE: ivory paper, deep ink-blue lead, sun-yellow good days, coral for "a lot"; Atkinson Hyperlegible, made for low vision
-   LAYOUT: one calm column up to 640px, a three-word bar at the bottom */
+/* VOICE: calm, warm and kind, like a well-made paper diary that does the counting for you
+   IDEA: a pocket health diary on ivory paper
+   PICTURE: the Today page itself: soft cards, each symptom with two clear buttons
+   COLOUR and TYPE: ivory paper, deep indigo ink, honey for "a little", berry for "a lot", sun for good days; Fraunces headings, Atkinson Hyperlegible body
+   LAYOUT: one calm column up to 640px, centred wordmark, three-word bar at the bottom */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#11141b);--paper:light-dark(#f3f5fa,#1a1f2c);--ink:light-dark(#121829,#eef1f8);--soft:light-dark(#465068,#b9c0d2);
---line:light-dark(#c9d1e3,#343c52);--lead:light-dark(#1f3f8f,#9db8ff);--leadInk:light-dark(#ffffff,#0c1330);
---sun:#ffd84d;--sunInk:#251b00;--little:light-dark(#ffe7a3,#5a4813);--littleInk:light-dark(#382a00,#ffecb8);
---lot:light-dark(#c93d28,#ff8d78);--lotInk:light-dark(#ffffff,#2b0800);--fs:20px}
+--bg:light-dark(#fbf8f1,#13151c);--card:light-dark(#ffffff,#1c2029);--paper:light-dark(#f4efe3,#222733);
+--ink:light-dark(#1c1f2a,#f2eee5);--soft:light-dark(#5c5f6a,#bdb9af);--line:light-dark(#e6dfcf,#323745);
+--lead:light-dark(#26387a,#aebfff);--leadInk:light-dark(#ffffff,#10173a);
+--sun:#f5cd55;--sunInk:#2a1f00;--little:light-dark(#f8e3a4,#5b4a18);--littleInk:light-dark(#3b2c00,#ffeab5);
+--lot:light-dark(#a3345c,#ff92b6);--lotInk:light-dark(#ffffff,#2c0716);
+--sh:light-dark(0 1px 2px rgba(70,55,25,.06),0 0 0 transparent);--sh2:light-dark(0 6px 18px rgba(70,55,25,.08),0 0 0 transparent);--fs:20px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{font-size:var(--fs)}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
-main{max-width:640px;margin:0 auto;padding:10px 16px 130px}
-h1{font-size:1.7rem;line-height:1.1;margin:.2rem 0 .3rem}
-h2{font-size:1.1rem;margin:1.6rem 0 .6rem}
+main{max-width:640px;margin:0 auto;padding:6px 18px 140px}
+h1,h2{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.01em}
+h1{font-size:2rem;line-height:1.1;margin:.4rem 0 .2rem}
+h2{font-size:1.2rem;margin:1.8rem 0 .5rem}
 p{margin:.4rem 0}
-.mast{display:flex;align-items:center;justify-content:center;gap:10px;padding:22px 16px 10px}
-.mast span{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.75rem;line-height:1;letter-spacing:-.01em;color:var(--ink)}
-.mast svg{width:1.35rem;height:1.35rem;flex:none}
 .soft{color:var(--soft)}.small{font-size:.85rem}
 .help{color:var(--soft);font-size:.9rem;margin-bottom:1rem}
-.btn{font:inherit;font-weight:700;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;min-height:60px;padding:10px 16px;cursor:pointer;width:100%;text-align:center}
+.mast{display:flex;flex-direction:column;align-items:center;gap:4px;padding:24px 16px 12px;text-align:center}
+.wm{display:flex;align-items:center;justify-content:center;gap:10px}
+.tag{margin:0;font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:.95rem;color:var(--soft)}
+.mast span{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.75rem;line-height:1;letter-spacing:-.01em;color:var(--ink)}
+.mast svg{width:1.35rem;height:1.35rem;flex:none}
+.btn{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:16px;min-height:60px;padding:10px 16px;cursor:pointer;width:100%;text-align:center;box-shadow:var(--sh);transition:transform .08s ease,background .15s ease}
+.btn:active{transform:scale(.98)}
 .btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid var(--lead);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:default}
 .btn.lead{background:var(--lead);border-color:var(--lead);color:var(--leadInk)}
-.btn.quiet{background:var(--paper);border-color:var(--paper);color:var(--lead);min-height:52px}
-.btn.sm{width:auto;min-height:48px;padding:6px 14px;font-size:.85rem}
+.btn.quiet{background:transparent;border-color:transparent;box-shadow:none;color:var(--lead);min-height:52px;text-decoration:underline;text-underline-offset:4px}
+.btn.sm{width:auto;min-height:48px;padding:6px 16px;font-size:.85rem}
 .btn[aria-pressed=true]{background:var(--lead);border-color:var(--lead);color:var(--leadInk)}
 .btn.on1{background:var(--little);border-color:var(--little);color:var(--littleInk)}
 .btn.on2{background:var(--lot);border-color:var(--lot);color:var(--lotInk)}
-.btn.good{background:var(--paper);border-color:var(--sun);border-width:3px;min-height:80px;font-size:1.2rem;margin-top:.6rem}
+.btn.good{display:flex;align-items:center;justify-content:center;gap:14px;background:var(--card);border:2px solid var(--sun);border-radius:22px;min-height:88px;font-size:1.25rem;margin-top:.8rem;box-shadow:var(--sh2);text-align:left}
+.btn.good svg{width:40px;height:40px;flex:none}
 .btn.good span{display:block;font-weight:400;font-size:.85rem;color:var(--soft)}
 .btn.good[aria-pressed=true]{background:var(--sun);color:var(--sunInk)}
 .btn.good[aria-pressed=true] span{color:var(--sunInk)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.sym{padding:12px 0;border-bottom:1px solid var(--line)}
-.sname{font-weight:700;font-size:1.05rem;margin-bottom:8px}
-.week{background:var(--paper);border-radius:14px;padding:14px 16px;font-size:1.05rem;margin:.8rem 0}
+.sym{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 14px 14px;margin:12px 0;box-shadow:var(--sh)}
+.sym .btn{box-shadow:none;background:var(--bg)}
+.sym .btn.on1{background:var(--little)}.sym .btn.on2{background:var(--lot)}
+.sname{font-weight:700;font-size:1.05rem;margin:0 0 10px 4px}
+.week{background:var(--paper);border-radius:22px;padding:16px 18px;font-size:1.05rem;margin:1rem 0}
+.week b{font-family:"Fraunces",Georgia,serif;font-weight:600;display:block;font-size:1.05rem;margin-bottom:2px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:.6rem}
-textarea,input[type=text],input[type=date],input[type=time]{font:inherit;font-size:1rem;width:100%;border:2px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink)}
-textarea{min-height:100px;resize:vertical}
+textarea,input[type=text],input[type=date],input[type=time]{font:inherit;font-size:1rem;width:100%;border:1.5px solid var(--line);border-radius:16px;padding:14px;background:var(--card);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
 label{display:block;font-weight:700;margin:.8rem 0 .3rem}
 label input{margin-top:6px;font-weight:400}
 .saved{min-height:1.5em;color:var(--soft);text-align:center;margin-top:1rem}
-.banner{background:var(--little);color:var(--littleInk);border-radius:12px;padding:10px 14px;margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.card{background:var(--paper);border-radius:14px;padding:14px 16px;margin:.6rem 0}
+.banner{background:var(--paper);border:1.5px dashed var(--line);color:var(--ink);border-radius:16px;padding:10px 14px;margin:4px 0 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:.6rem 0;box-shadow:var(--sh)}
 .meds{list-style:none;padding:0;margin:.4rem 0}
-.meds li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.meds li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.8rem 0}
-.foot{margin-top:2rem;color:var(--soft);font-size:.8rem;text-align:center}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--line);display:flex;justify-content:center;z-index:5}
-nav button{flex:1;max-width:210px;font:inherit;font-weight:700;font-size:.9rem;background:none;border:0;color:var(--soft);padding:10px 4px 14px;min-height:72px;cursor:pointer}
+.foot{margin-top:2.4rem;color:var(--soft);font-size:.8rem;text-align:center}
+nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}
+nav button{flex:1;max-width:210px;font:inherit;font-weight:700;font-size:.9rem;background:none;border:0;color:var(--soft);padding:10px 4px 14px;min-height:74px;cursor:pointer}
 nav button svg{display:block;margin:0 auto 4px;width:26px;height:26px}
-nav button[aria-current=page]{color:var(--lead)}
+nav{padding:6px 8px 8px;gap:6px}
+nav button{border-radius:18px}
+nav button[aria-current=page]{color:var(--lead);background:var(--paper)}
 nav button[aria-current=page] svg{stroke:var(--lead)}
 /* The doctor page: a sheet of paper */
 #sheet{background:#fff;color:#111;border:1px solid #d5d9e2;border-radius:6px;padding:22px;margin-top:1rem;font-size:15px;line-height:1.4;box-shadow:0 2px 0 #e7eaf0}
@@ -92,7 +105,7 @@ nav button[aria-current=page] svg{stroke:var(--lead)}
 </style>
 </head>
 <body>
-<header class="mast noprint" aria-label="Matra"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--lead)" stroke-width="2"/><path d="M12 2a10 10 0 0 1 0 20z" fill="var(--sun)" stroke="var(--lead)" stroke-width="2"/></svg><span>Matra</span></header>
+<header class="mast noprint" aria-label="Hello Julie"><div class="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--lead)" stroke-width="2"/><path d="M12 2a10 10 0 0 1 0 20z" fill="var(--sun)" stroke="var(--lead)" stroke-width="2"/></svg><span>Hello Julie</span></div><p class="tag">How are you feeling today?</p></header>
 <main id="main" aria-live="off"></main>
 <nav aria-label="Main">
   <button data-view="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14l3 3 5-5"/></svg>Today</button>
@@ -147,21 +160,21 @@ function q(title,field,opts,val){
 }
 function weekLine(){
   const days=range(7,today()),logged=days.filter(d=>S.entries[d]);
-  if(logged.length<2)return 'Your week will show here after a few days of entries.';
+  if(logged.length<2)return 'It will show here after a few days of entries.';
   const counts=chosenSyms().map(s=>({n:s.name.toLowerCase(),c:logged.filter(d=>(S.entries[d].s||{})[s.id]).length})).filter(x=>x.c).sort((a,b)=>b.c-a.c).slice(0,3);
   const bad=logged.filter(d=>S.entries[d].sleep==='yes').length,good=logged.filter(d=>S.entries[d].good).length;
   const parts=counts.map(x=>`${x.n} ${plural(x.c,'day')}`);
   if(bad)parts.push(plural(bad,'bad night'));
   if(good)parts.push(plural(good,'good day'));
-  return 'This week: '+(parts.length?parts.join(', '):'nothing logged as bothering you')+'.';
+  const t=parts.length?parts.join(', '):'nothing logged as bothering you';return t.charAt(0).toUpperCase()+t.slice(1)+'.';
 }
 function todayHtml(){
   const e=S.entries[day]||{},isT=day===today(),s=e.s||{};
   return `${banners()}<h1>${isT?'Today':esc(fmt(day,{weekday:'long'}))}</h1>
   <p class="soft">${esc(fmt(day,{weekday:'long',month:'long',day:'numeric'}))}</p>
   ${isT?`<button class="btn quiet" data-a="yday">Fill in yesterday</button>`:`<button class="btn quiet" data-a="back">Back to today</button>`}
-  <p class="week">${esc(weekLine())}</p>
-  <button class="btn good" data-a="good" aria-pressed="${!!e.good}">${e.good?'✓ Good day':'Good day'}<span>Nothing bothered me</span></button>
+  <p class="week"><b>Your week</b>${esc(weekLine())}</p>
+  <button class="btn good" data-a="good" aria-pressed="${!!e.good}"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="8" fill="var(--sun)" stroke="#d9a915" stroke-width="1.5"/><g stroke="#d9a915" stroke-width="2.5" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M8 32l3.5-3.5M28.5 11.5L32 8"/></g></svg><div>${e.good?'✓ Good day':'Good day'}<span>Nothing bothered me</span></div></button>
   <h2>What bothered you${isT?' today':''}?</h2><p class="help">Tap once. Tap again to clear it.</p>
   <div>${chosenSyms().map(x=>{const v=s[x.id]||0;return `<div class="sym"><div class="sname">${esc(x.name)}</div><div class="two">
     <button class="btn ${v===1?'on1':''}" data-sym="${esc(x.id)}" data-v="1" aria-pressed="${v===1}">A little</button>
@@ -194,7 +207,7 @@ const longDate=d=>fmt(d,{month:'long',day:'numeric',year:'numeric'});
 function sheetHtml(){
   const m=summary();
   if(!m.logged)return `<h3>Symptom summary</h3><p class="muted">Nothing logged in the last ${m.n} days yet. Your page fills in as you use the Today screen.</p><p class="disc">${DISCLAIMER}</p>`;
-  return `<h3>Symptom summary</h3><p class="muted">Made with Matra · ${esc(longDate(m.start))} to ${esc(longDate(m.end))} · from the patient's own daily log</p>
+  return `<h3>Symptom summary</h3><p class="muted">Made with Hello Julie · ${esc(longDate(m.start))} to ${esc(longDate(m.end))} · from the patient's own daily log</p>
   <div class="facts"><div><b>${m.logged} of ${m.n}</b>days logged</div><div><b>${m.good}</b>good days</div><div><b>${m.bad}${m.sleepAns?` of ${m.sleepAns}`:''}</b>bad nights' sleep</div><div><b>${m.bleed}</b>days with bleeding</div></div>
   <h4>How often each symptom happened</h4>
   ${m.rows.length?`<table><thead><tr><th>Symptom</th><th class="n">Days</th><th class="n">"A lot"</th></tr></thead><tbody>${m.rows.map(r=>`<tr><td>${esc(r.name)}</td><td class="n">${r.days}</td><td class="n">${r.lot}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">No symptoms logged.</p>'}
